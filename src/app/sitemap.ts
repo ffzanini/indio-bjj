@@ -9,11 +9,6 @@ const staticPaths = [
   "/academy/programs",
   "/academy/schedules",
   "/academy/testimonials",
-  "/courses/drills",
-  "/courses/halfguard",
-  "/courses/openguard",
-  "/courses/nogi",
-  "/courses/guardpassing",
 ];
 
 const locales = ["pt", "en"] as const;

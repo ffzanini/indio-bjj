@@ -110,7 +110,7 @@ export default function BlackFridayPage() {
         </div>
       </section>
       <footer className="border-t border-white/15 px-6 py-8 text-center text-white-theme">
-        <p>©{new Date().getFullYear()} Índio Jiu Jitsu | Todos os direitos reservados</p>
+        <p>©{new Date().getFullYear()} JA Índio Jiu Jitsu | Todos os direitos reservados</p>
         <p className="mt-2">
           Desenvolvido por{" "}
           <Link

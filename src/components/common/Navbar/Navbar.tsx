@@ -7,7 +7,6 @@ import {
   MenuItem,
   NavbarLink,
   NavbarLogo,
-  ProductItem,
 } from "./NavbarComponents";
 
 import { RiAddFill, RiCloseLine } from "react-icons/ri";
@@ -19,6 +18,7 @@ import { cn } from "@/libs/cn";
 import { motion } from "framer-motion";
 import { ThemeToggle, LanguageToggle } from "@/components/ui";
 import { NavbarSettingsMenu } from "./NavbarSettingsMenu";
+import { COURSES_SITE_URL } from "@/constants/seo";
 import { useTranslation } from "@/context";
 
 export function Header() {
@@ -33,13 +33,13 @@ const MOBILE_LINK_CLASS =
   "text-foreground text-xl font-medium hover:text-primary-ja! hover:opacity-90 cursor-pointer";
 
 function Navbar({ className }: Readonly<{ className?: string }>) {
-  const { translations: t } = useTranslation();
+  const { translations: t, location } = useTranslation();
+  const coursesHome = `${COURSES_SITE_URL}/${location}`;
   const pathname = usePathname();
   const navParent = getNavParentPath(pathname ?? "");
   const [active, setActive] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showAcademia, setShowAcademia] = useState(false);
-  const [showCursos, setShowCursos] = useState(false);
 
   const closeMobile = () => setMobileOpen(false);
 
@@ -127,74 +127,13 @@ function Navbar({ className }: Readonly<{ className?: string }>) {
                 </HoveredLink>
               </div>
             )}
-            <button
-              onClick={() => setShowCursos(!showCursos)}
+            <a
+              href={coursesHome}
+              onClick={closeMobile}
               className={cn("w-full text-left", MOBILE_LINK_CLASS)}
             >
-              <span
-                className={cn(
-                  "flex items-center w-screen",
-                  navParent === "courses" &&
-                    "font-bold text-primary-ja! text-outline-shadow-black",
-                )}
-              >
-                {t.common.nav.courses.toUpperCase()}
-                {!showCursos ? (
-                  <RiAddFill size={18} className="ml-auto pr-8" />
-                ) : (
-                  <RiCloseLine size={18} className="ml-auto pr-8" />
-                )}
-              </span>
-            </button>
-            {showCursos && (
-              <div className="flex flex-col pl-4 space-y-4 text-xl font-medium">
-                <HoveredLink
-                  href="/courses/halfguard"
-                  onClick={() => {
-                    closeMobile();
-                    setShowCursos(false);
-                  }}
-                >
-                  {t.common.nav.courseHalfGuard.toUpperCase()}
-                </HoveredLink>
-                <HoveredLink
-                  href="/courses/openguard"
-                  onClick={() => {
-                    closeMobile();
-                    setShowCursos(false);
-                  }}
-                >
-                  {t.common.nav.courseOpenGuard.toUpperCase()}
-                </HoveredLink>
-                <HoveredLink
-                  href="/courses/drills"
-                  onClick={() => {
-                    closeMobile();
-                    setShowCursos(false);
-                  }}
-                >
-                  {t.common.nav.courseDrills.toUpperCase()}
-                </HoveredLink>
-                <HoveredLink
-                  href="/courses/nogi"
-                  onClick={() => {
-                    closeMobile();
-                    setShowCursos(false);
-                  }}
-                >
-                  {t.common.nav.courseNogi.toUpperCase()}
-                </HoveredLink>
-                <HoveredLink
-                  href="/courses/guardpassing"
-                  onClick={() => {
-                    closeMobile();
-                    setShowCursos(false);
-                  }}
-                >
-                  {t.common.nav.courseGuardPassing.toUpperCase()}
-                </HoveredLink>
-              </div>
-            )}
+              {t.common.nav.courses.toUpperCase()}
+            </a>
             <NavbarLink
               setActive={() => setActive("")}
               onClick={closeMobile}
@@ -254,50 +193,9 @@ function Navbar({ className }: Readonly<{ className?: string }>) {
             </div>
           </MenuItem>
           <NavbarLogo setActive={setActive} />
-          <MenuItem
-            setActive={setActive}
-            active={active}
-            item={t.common.nav.courses}
-            isActive={navParent === "courses"}
-          >
-            <div className="text-sm grid grid-cols-2 gap-10 p-4">
-              <ProductItem
-                title={t.common.nav.courseHalfGuardTitle}
-                href="/courses/halfguard"
-                src="/images/courses/indio-curso-meia-guarda.webp"
-                description={t.common.nav.courseHalfGuardDesc}
-                onClick={() => setActive("")}
-              />
-              <ProductItem
-                title={t.common.nav.courseOpenGuardTitle}
-                href="/courses/openguard"
-                src="/images/courses/indio-curso-guarda-aberta.webp"
-                description={t.common.nav.courseOpenGuardDesc}
-                onClick={() => setActive("")}
-              />
-              <ProductItem
-                title={t.common.nav.courseDrillsTitle}
-                href="/courses/drills"
-                src="/images/courses/indio-curso-drills.webp"
-                description={t.common.nav.courseDrillsDesc}
-                onClick={() => setActive("")}
-              />
-              <ProductItem
-                title={t.common.nav.courseNogiTitle}
-                href="/courses/nogi"
-                src="/images/courses/indio-curso-nogi.webp"
-                description={t.common.nav.courseNogiDesc}
-                onClick={() => setActive("")}
-              />
-              <ProductItem
-                title={t.common.nav.courseGuardPassingTitle}
-                href="/courses/guardpassing"
-                src="/images/courses/indio-curso-pass-open-guard.jpeg"
-                description={t.common.nav.courseGuardPassingDesc}
-                onClick={() => setActive("")}
-              />
-            </div>
-          </MenuItem>
+          <NavbarLink setActive={setActive} href={coursesHome}>
+            {t.common.nav.courses}
+          </NavbarLink>
           <NavbarLink
             setActive={setActive}
             href="/contact"

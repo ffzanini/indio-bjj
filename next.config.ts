@@ -36,10 +36,24 @@ const nextConfig: NextConfig = {
       { source: "/pt/obrigado", destination: "/blackfriday/obrigado", permanent: true },
       { source: "/en/obrigado", destination: "/blackfriday/obrigado", permanent: true },
       { source: "/contact", destination: "/pt/contact", permanent: true },
-      { source: "/courses", destination: "/pt/courses", permanent: true },
+      {
+        source: "/courses",
+        destination: "https://cursos.indiobjj.com.br/pt",
+        permanent: true,
+      },
       {
         source: "/courses/:slug",
-        destination: "/pt/courses/:slug",
+        destination: "https://cursos.indiobjj.com.br/pt/:slug",
+        permanent: true,
+      },
+      {
+        source: "/:locale(pt|en)/courses",
+        destination: "https://cursos.indiobjj.com.br/:locale",
+        permanent: true,
+      },
+      {
+        source: "/:locale(pt|en)/courses/:slug",
+        destination: "https://cursos.indiobjj.com.br/:locale/:slug",
         permanent: true,
       },
       {
