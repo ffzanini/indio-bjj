@@ -146,6 +146,10 @@ select {
   box-shadow: none !important;
 }
 
+.rdp-root .rdp-chevron {
+  fill: var(--foreground);
+}
+
 /* Cor do número: segue o tema nos dias normais */
 .rdp-root .rdp-day_button {
   color: var(--foreground);
